@@ -2,8 +2,9 @@ import os
 import requests
 import time
 import threading
+from flask import Flask
 
-# --- НАСТРОЙКИ (вшиты напрямую, чтобы бот сразу запустился на Render) ---
+# --- НАСТРОЙКИ ---
 TELEGRAM_TOKEN = "9147589281:AAEvatcAqOh1WfFC0TDQFMARvhDWXsrH69c"
 ATLAS_API_KEY = "apikey-b8663bee3df344ed8c2e21ca0d987a51"
 
@@ -16,7 +17,14 @@ API = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}"
 
 # Состояния пользователя
 WAIT_VIDEO, WAIT_PHOTO, WAIT_DURATION = 0, 1, 2
-sessions = {}  # chat_id -> {"state", "video", "photo", "busy"}
+sessions = {}
+
+# --- МИНИ-СЕРВЕР ДЛЯ RENDER ---
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "🤖 Bot is running and alive!"
 
 # --- ХЕЛПЕРЫ TELEGRAM ---
 def tg(method, **params):
@@ -133,7 +141,7 @@ def handle_message(msg):
         send_message(chat_id, f"🚀 Начинаю генерацию видео длиной {duration} сек...")
         threading.Thread(target=generate, args=(chat_id, s["video"], s["photo"], duration)).start()
 
-# --- ПОЛЛИНГ TELEGRAM ---
+# --- ПОЛЛИНГ TELEGRAM В ФОНЕ ---
 def run_bot():
     print("🤖 Бот запущен и слушает сообщения...")
     offset = 0
@@ -148,5 +156,7 @@ def run_bot():
             print(f"⚠️ Ошибка в боте: {e}")
             time.sleep(5)
 
+# Запускаем бота в фоновом потоке, а Flask поднимает веб-сервер для Render
 if __name__ == "__main__":
-    run_bot()
+    threading.Thread(target=run_bot, daemon=True).start()
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
