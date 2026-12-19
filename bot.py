@@ -13,7 +13,7 @@ PROMPT = ("Photorealistic, 8k resolution, ultra-detailed skin texture, cinematic
           "Maintain 100% facial identity, exact bone structure, and features of the person from the photo "
           "throughout the entire video. Smooth motion, perfect temporal consistency, high quality.")
 
-API = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}"
+API = f"https://api.telegram.org/bot{9147589281:AAEvatcAqOh1WfFC0TDQFMARvhDWXsrH69c}"
 
 # Состояния пользователя
 WAIT_VIDEO, WAIT_PHOTO, WAIT_DURATION = 0, 1, 2
