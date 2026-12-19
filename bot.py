@@ -13,7 +13,7 @@ PROMPT = ("Photorealistic, 8k resolution, ultra-detailed skin texture, cinematic
           "Maintain 100% facial identity, exact bone structure, and features of the person from the photo "
           "throughout the entire video. Smooth motion, perfect temporal consistency, high quality.")
 
-API = f"https://api.telegram.org/bot{9147589281:AAEvatcAqOh1WfFC0TDQFMARvhDWXsrH69c}"
+API = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}"
 
 # Состояния пользователя
 WAIT_VIDEO, WAIT_PHOTO, WAIT_DURATION = 0, 1, 2
@@ -156,7 +156,6 @@ def run_bot():
             print(f"⚠️ Ошибка в боте: {e}")
             time.sleep(5)
 
-# Запускаем бота в фоновом потоке, а Flask поднимает веб-сервер для Render
 if __name__ == "__main__":
     threading.Thread(target=run_bot, daemon=True).start()
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
